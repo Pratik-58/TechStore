@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore - Products</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🛒 TechStore</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="cart.html">Cart <span id="cartCount" class="badge">0</span></a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Discover our wide range of quality electronics</p>
+        </div>
+    </div>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="products-layout">
+                <aside class="sidebar">
+                    <div class="filter-section">
+                        <h3>Filters</h3>
+                        
+                        <div class="filter-group">
+                            <h4>Category</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="all" checked onchange="applyFilters()">
+                                <span>All Products</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="laptop" onchange="applyFilters()">
+                                <span>Laptops</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="smartphone" onchange="applyFilters()">
+                                <span>Smartphones</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="headphones" onchange="applyFilters()">
+                                <span>Headphones</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="category" value="watch" onchange="applyFilters()">
+                                <span>Smartwatches</span>
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Price Range</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="all" checked onchange="applyFilters()">
+                                <span>All Prices</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="0-500" onchange="applyFilters()">
+                                <span>Under $500</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="500-1000" onchange="applyFilters()">
+                                <span>$500 - $1000</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="1000-2000" onchange="applyFilters()">
+                                <span>$1000 - $2000</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="price" value="2000+" onchange="applyFilters()">
+                                <span>$2000+</span>
+                            </label>
+                        </div>
+
+                        <div class="filter-group">
+                            <h4>Rating</h4>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="all" checked onchange="applyFilters()">
+                                <span>All Ratings</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4" onchange="applyFilters()">
+                                <span>⭐⭐⭐⭐ & Up</span>
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="rating" value="4.5" onchange="applyFilters()">
+                                <span>⭐⭐⭐⭐⭐ 4.5+</span>
+                            </label>
+                        </div>
+
+                        <button class="btn btn-secondary btn-block" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                </aside>
+
+                <div class="products-main">
+                    <div class="products-toolbar">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="🔍 Search products..." onkeyup="applyFilters()">
+                        </div>
+                        <div class="sort-box">
+                            <select id="sortSelect" onchange="applyFilters()">
+                                <option value="default">Sort By</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A to Z</option>
+                                <option value="rating">Rating: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-count">
+                        <p id="productCount">Showing 0 products</p>
+                    </div>
+
+                    <div class="product-grid" id="productsGrid"></div>
+
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                        <button class="btn btn-primary" onclick="clearFilters()">Clear All Filters</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About TechStore</h3>
+                    <p>Your trusted source for quality electronics and gadgets.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: support@techstore.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechStore. All rights reserved. STQA Mini Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+    <script>
+        let allProducts = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            allProducts = getProducts();
+            
+            const filterCategory = sessionStorage.getItem('filterCategory');
+            if (filterCategory) {
+                document.querySelector(`input[name="category"][value="${filterCategory}"]`).checked = true;
+                sessionStorage.removeItem('filterCategory');
+            }
+            
+            applyFilters();
+            updateCartCount();
+        });
+
+        function applyFilters() {
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const priceRange = document.querySelector('input[name="price"]:checked').value;
+            const rating = document.querySelector('input[name="rating"]:checked').value;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = allProducts.filter(product => {
+                if (category !== 'all' && product.category !== category) return false;
+                if (priceRange !== 'all') {
+                    if (priceRange === '0-500' && product.price >= 500) return false;
+                    if (priceRange === '500-1000' && (product.price < 500 || product.price >= 1000)) return false;
+                    if (priceRange === '1000-2000' && (product.price < 1000 || product.price >= 2000)) return false;
+                    if (priceRange === '2000+' && product.price < 2000) return false;
+                }
+                if (rating !== 'all' && product.rating < parseFloat(rating)) return false;
+                if (searchTerm && !product.name.toLowerCase().includes(searchTerm)) return false;
+                return true;
+            });
+
+            if (sortBy === 'price-low') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'price-high') filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+            else if (sortBy === 'rating') filtered.sort((a, b) => b.rating - a.rating);
+
+            displayProducts(filtered);
+        }
+
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countElement = document.getElementById('productCount');
+
+            if (products.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                countElement.textContent = 'No products found';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+            countElement.textContent = `Showing ${products.length} product${products.length !== 1 ? 's' : ''}`;
+
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <span class="product-emoji">${product.emoji}</span>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-category">${product.category}</p>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            ${'⭐'.repeat(Math.floor(product.rating))}
+                            <span>(${product.rating})</span>
+                        </div>
+                        <div class="product-stock ${product.stock > 0 ? 'in-stock' : 'out-of-stock'}">
+                            ${product.stock > 0 ? `In Stock (${product.stock})` : 'Out of Stock'}
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$${product.price}</span>
+                            <button class="btn btn-small" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                                ${product.stock > 0 ? 'Add to Cart' : 'Unavailable'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function clearFilters() {
+            document.querySelector('input[name="category"][value="all"]').checked = true;
+            document.querySelector('input[name="price"][value="all"]').checked = true;
+            document.querySelector('input[name="rating"][value="all"]').checked = true;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            applyFilters();
+        }
+    </script>
+</body>
+</html>
